@@ -98,15 +98,15 @@ ul li { padding: 1px 2px; }
 /* ---------- 콜아웃 ---------- */
 .callout {
   display: flex; gap: 8px;
-  border: 1px solid var(--border); border-radius: 10px;
-  padding: 16px 16px 16px 12px;
   margin: 8px 0;
 }
-.callout.no-icon { padding-left: 16px; }
-.callout-icon { flex: 0 0 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-top: 7px; }
+/* 박스 없이: 큰 블록 사이 간격만 둠 */
+.page > .callout { margin-top: 36px; }
+.page > .callout:first-child { margin-top: 0; }
+.callout .callout { margin-top: 20px; }
+.callout-icon { flex: 0 0 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-top: 8px; margin-left: -2px; }
 .callout-icon svg { width: 18px; height: 18px; }
 .callout-body { flex: 1; min-width: 0; }
-.callout .callout { margin-top: 10px; }
 .callout.icon-h3 .callout-icon { margin-top: 4px; }
 
 /* 노션 하위 블록 들여쓰기 */
