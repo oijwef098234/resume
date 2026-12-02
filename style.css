@@ -143,7 +143,10 @@ figure { margin: 6px 0; }
 figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 
 /* ---------- 자기소개서 ---------- */
-.letter p + p { margin-top: 12px; }
+.letter p { line-height: 1.85; }
+.letter p + p { margin-top: 18px; }
+.letter .letter-title { margin: 0 0 28px; font-size: 27px; }
+.letter .closing { margin-top: 32px; }
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 720px) {
