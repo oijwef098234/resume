@@ -159,3 +159,21 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
   .callout, figure, .columns { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
 }
+
+/* PDF 저장 안내 */
+.pdf-notice {
+  position: fixed; right: 24px; top: 64px; z-index: 20;
+  display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  font-size: 15px; color: var(--text);
+}
+.pdf-notice a { font-weight: 600; }
+.pdf-notice button {
+  border: 0; background: none; color: var(--gray); font-size: 20px; line-height: 1;
+  width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
+}
+.pdf-notice button:hover { background: var(--hover); }
+@media (max-width: 720px) { .pdf-notice { right: 16px; left: 16px; top: 56px; font-size: 14px; } }
+@media print { .pdf-notice { display: none; } }
