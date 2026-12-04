@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>김정욱 이력서</title>
   <meta name="description" content="백엔드 개발자 김정욱의 이력서">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
   <nav class="doc-nav" aria-label="문서">
@@ -17,23 +17,122 @@
     </div>
   </nav>
 
-  <main class="page">
-    <h1>낭만을 좇으며<br>평범하지 않게 경험하고 배우는 김정욱입니다.</h1>
+  <!-- 콜아웃 아이콘 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chart" viewBox="0 0 20 20"><path d="M4 16V9M10 16V4M16 16v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-user" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="8" r="2.8" fill="currentColor"/><path d="M5.2 15.2c1.2-2 2.8-3 4.8-3s3.6 1 4.8 3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="6" cy="4.5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="14" cy="6.5" r="2"/><path d="M6 6.5v7M14 8.5c0 3-3 3.5-6.5 5.5"/></g></symbol>
+    <symbol id="i-school" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M2 7.5 10 3l8 4.5-8 4.5z"/><path d="M5.5 9.5v4.2c1.2 1.3 2.7 2 4.5 2s3.3-.7 4.5-2V9.5"/></g></symbol>
+  </svg>
 
-    <hr>
+  <main class="page resume">
+    <h1 class="resume-title">낭만을 좇으며,<br>평범하지 않게 경험하고 배우는 김정욱입니다.</h1>
 
-    <div class="columns">
-      <div class="column" style="width:43.75%">
-        <p><b>Portfolio:</b> <a href="https://oijwef098234.github.io/resume/portfolio.html">포트폴리오 보기</a></p>
-      </div>
-      <div class="column" style="width:56.25%">
-        <p><b>GitHub:</b> <a href="https://github.com/oijwef098234">oijwef098234 - Overview</a></p>
+    <div class="callout links">
+      <div class="callout-icon"><svg class="gray"><use href="#i-user"/></svg></div>
+      <div class="callout-body">
+        <p><b>Portfolio</b> - <a href="https://oijwef098234.github.io/resume/portfolio.html">oijwef098234.github.io/resume/portfolio.html</a><br>
+        <b>자기소개서</b> - <a href="https://oijwef098234.github.io/resume/cover-letter.html">oijwef098234.github.io/resume/cover-letter.html</a><br>
+        <b>GitHub</b> - <a href="https://github.com/oijwef098234">github.com/oijwef098234</a></p>
       </div>
     </div>
 
+    <!-- Strengths -->
+    <h1>Strengths</h1>
     <hr>
+    <div class="columns strengths">
+      <div class="column">
+        <h3>운영하는 백엔드</h3>
+        <p>실사용 서비스의 장애를 직접 겪고 고치며, 데이터 유실 방지와 모니터링 체계를 만들었습니다</p>
+        <p class="tags"><code>멱등 처리</code> <code>장애 대응</code> <code>Datadog</code></p>
+      </div>
+      <div class="column">
+        <h3>현장에서 찾는 문제</h3>
+        <p>2주마다 기관을 찾아가 불편을 보고 느끼며 해결했습니다.<br>체크인 / 시설 관리 / 예약 서비스 등 여러 서비스로 확장 중 입니다.</p>
+        <p class="tags"><code>사용자 관찰</code> <code>확장하는 서비스</code></p>
+      </div>
+      <div class="column">
+        <h3>팀을 이끄는 리더</h3>
+        <p>기관과 요구사항을 꾸준히 방문을 통해 조율하며 3명으로 시작한 팀을 11명으로 이끌고, 두 번째 기관으로 확장했습니다.</p>
+        <p class="tags"><code>PM / PO</code> <code>온보딩 자동화</code></p>
+      </div>
+    </div>
 
-    <p>한 번뿐인 인생을 남들과는 특별하게 살고 싶습니다.</p>
+    <hr class="section-sep">
+
+    <!-- Project -->
+    <h1>Project <span class="dot">•</span></h1>
+    <div class="columns project">
+      <div class="column side" style="width:25%">
+        <h2>Team Berserker</h2>
+        <p><a href="https://github.com/GuJeuk-Check-in">github.com/GuJeuk-Check-in</a></p>
+        <p>PM / PO, BackEnd Tech Lead</p>
+        <p><span class="badge">개발 5명, 팀 전체 11명</span></p>
+        <p><span class="badge">2025. 09. ~ 운영 중</span></p>
+        <hr>
+        <div class="callout stat">
+          <div class="callout-icon"><svg class="gray"><use href="#i-chart"/></svg></div>
+          <div class="callout-body"><h3>1년 이상 실사용</h3><p><i>기관 실사용 운영</i></p></div>
+        </div>
+        <div class="callout stat">
+          <div class="callout-icon"><svg class="gray"><use href="#i-user"/></svg></div>
+          <div class="callout-body"><h3>1만 7천명 이상의 누적 이용자</h3><p><i>누적 연인원 체크인</i></p></div>
+        </div>
+        <div class="callout stat">
+          <div class="callout-icon"><svg class="gray"><use href="#i-branch"/></svg></div>
+          <div class="callout-body"><h3>체크인을 확장한 솔루션 서비스</h3><p><i>예약, 시설 관리, 회원 관리 등</i></p></div>
+        </div>
+        <div class="callout stat">
+          <div class="callout-icon"><svg class="gray"><use href="#i-school"/></svg></div>
+          <div class="callout-body"><h3>2개의 기관에서 사용</h3><p><i>서비스 중인 구즉과 법동</i></p></div>
+        </div>
+      </div>
+
+      <div class="column main" style="width:75%">
+        <h2>구즉 청소년 문화의 집 체크인 서비스</h2>
+        <p class="tags"><code>Java</code> <code>Spring Boot</code> <code>JPA</code> <code>MySQL</code> <code>Redis</code> <code>Docker</code> <code>AWS EC2</code> <code>GitHub Actions</code></p>
+        <p>청소년 수련 시설의 체크인과 실적, 이용자 관리 서비스입니다. <b>1년 이상 실사용 중</b>이며 누적 연인원 <b>1만 7천 명 이상</b>이 체크인했습니다.</p>
+        <ul>
+          <li>2주마다 기관을 방문해 서비스와 이용자를 파악하고 실무자와 요구사항을 조율해, 구즉에 이어 법동까지 <b class="mark">2개 기관으로 확장</b>했습니다.</li>
+          <li>실패한 체크인을 IndexedDB에 보관했다가 재전송하고 서버에서 <b>UUID 기준 멱등 처리</b>해, <b class="mark">약 1만 3천 건 중 52건(0.39%)을 유실, 중복 없이 저장</b>했습니다.</li>
+          <li>회원 여부를 <b>서버에서 자동 판별</b>하고 중복 회원을 다시 검증하도록 체크인 Flow를 바꿔, <b class="mark">기관 관계자의 개입을 줄였습니다</b>.</li>
+          <li>불안정한 학교 노트북 홈서버(이중화, HAProxy)를 <b>AWS EC2로 이전</b>해 <b class="mark">서비스 중단과 지연을 해소</b>하고 구조를 단순화했습니다.</li>
+          <li>메모리 부족 장애를 즉시 복구하고(가용 메모리 33MiB → 517MiB), 기존 모니터링을 <b>Datadog, APM</b>으로 교체해 <b class="mark">모니터링 메모리를 약 78% 절감</b>했습니다.</li>
+          <li>GitHub Actions, GHCR, Docker Compose로 <b>배포를 자동화</b>하고 이미지 정리를 자동화해 <b class="mark">디스크 사용률을 94% → 69%</b>로 낮췄습니다.</li>
+          <li>systemd timer로 운영 DB를 시간별, 일일 <b>자동 백업</b>해 EC2 외부에 백업 사본을 확보했습니다.</li>
+        </ul>
+
+        <h2>팀 내부 Discord 에이전트</h2>
+        <p class="tags"><code>Python</code> <code>Hermes Agent</code> <code>SQLite</code> <code>Playwright</code> <code>Docker</code></p>
+        <p>회의 불참자와 다른 전공도 진행 상황과 결정 사항을 물어볼 수 있는 팀용 Discord 봇입니다.</p>
+        <ul>
+          <li>Hermes Agent 기반 봇에 <b>직접 만든 Python 플러그인 gujeuk_pm</b>을 도구로 등록했습니다.</li>
+          <li>Discord, GitHub 이슈와 PR, Notion을 주기적으로 수집해 SQLite에 저장하고, <b class="mark">질문한 사람의 Discord 역할과 채널 권한에 맞는 자료만</b> 답변에 사용합니다.</li>
+          <li>LLM이 뽑은 결정 사항을 <b>원문 인용으로 검증</b>해 출처가 달린 Markdown 위키로 정리합니다.</li>
+          <li>신규 팀원의 도메인 파악을 돕고, 회의와 일정 공지를 자동화해 <b class="mark">공지 누락과 반복 운영 업무를 줄였습니다</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="section-sep">
+
+    <h1>Awards <span class="dot">•</span></h1>
+    <div class="columns row">
+      <div class="column" style="width:25%"><p class="gray"><i>(2026. 07.)</i></p></div>
+      <div class="column" style="width:75%"><p><b>2026 교내 해커톤 우수상</b></p></div>
+    </div>
+
+    <h1>Education <span class="dot">•</span></h1>
+    <div class="columns row">
+      <div class="column" style="width:25%"><p class="gray"><i>(2025. 03. ~ 재학 중)</i></p></div>
+      <div class="column" style="width:75%"><p><b>대덕소프트웨어마이스터고등학교</b> 소프트웨어개발과</p></div>
+    </div>
+
+    <h1>Certificates <span class="dot">•</span></h1>
+    <div class="columns row">
+      <div class="column" style="width:25%"><p class="gray"><i>(2025. 04.)</i></p></div>
+      <div class="column" style="width:75%"><p><b>프로그래밍기능사</b></p></div>
+    </div>
   </main>
   <script src="./pdf-download.js?v=2"></script>
 </body>
