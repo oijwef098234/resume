@@ -1,6 +1,6 @@
 """이력서·자기소개서 HTML을 세로 A4 PDF로 만듭니다.
 
-인쇄 스타일은 style.css의 @media print를 따릅니다(본문 약 10.5pt).
+이력서는 웹 배치(본문 폭 1192px)를 그대로 축소해 A4 폭에 맞춥니다(style.css @media print).
 화면 맞춤 확대(fit.js)는 인쇄에서 쓰지 않습니다.
 
 포트폴리오 PDF(portfolio.pdf)는 노션에서 내보낸 파일을 그대로 쓰므로 여기서 만들지 않습니다.
