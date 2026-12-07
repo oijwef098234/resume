@@ -1,6 +1,6 @@
 """이력서·자기소개서 HTML을 PDF로 만듭니다.
 
-- 이력서(resume.pdf): 웹 화면과 같은 비율·줄바꿈을 유지하도록, 넓은 화면(1560px)으로
+- 이력서(resume.pdf): 웹 화면과 같은 비율·줄바꿈을 유지하도록, 화면 스타일로
   렌더링한 뒤 가로 A4에 맞게 축소합니다.
 - 자기소개서(cover-letter.pdf): 세로 A4 인쇄 스타일(style.css의 @media print)로 만듭니다.
 
@@ -19,9 +19,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 
 # 이력서 PDF는 어느 환경에서 빌드해도 같도록 Noto Sans CJK KR로 고정한다.
-# Noto는 맥 기본 한글 폰트보다 글자 폭이 넓어서, 1640px에서 렌더링해야
-# 웹(1560px, 맥 기본 폰트)과 줄바꿈이 같아진다.
-RESUME_VIEWPORT = 1640
+# Noto는 맥 기본 한글 폰트보다 글자 폭이 넓어서, 본문 폭 1300px에서 렌더링해야
+# 웹(본문 1192px, 맥 기본 폰트)과 줄바꿈이 같아진다.
+RESUME_WIDTH = 1300
 LANDSCAPE_MM = (297, 210)
 MARGIN_MM = 12
 PX_PER_MM = 96 / 25.4
@@ -31,8 +31,7 @@ RESUME_PDF_CSS = f"""
 @page {{ size: A4 landscape; margin: {MARGIN_MM}mm; }}
 html {{ zoom: 1 !important; }}
 .doc-nav, .pdf-notice {{ display: none !important; }}
-.page {{ padding: 0 !important; }}
-.wide-page {{ --page: {RESUME_VIEWPORT}px; }}
+.page {{ padding: 0 !important; max-width: {RESUME_WIDTH}px !important; }}
 body {{ font-family: "Noto Sans CJK KR", sans-serif; }}
 body {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 /* 쪽 나눔: 큰 블록은 나뉘어도 되고, 한 줄·한 카드는 잘리지 않게 */
@@ -42,7 +41,7 @@ h1, h2, h3, .tags {{ break-after: avoid; }}
 
 
 def build_resume(page) -> None:
-    page.set_viewport_size({"width": RESUME_VIEWPORT, "height": 1000})
+    page.set_viewport_size({"width": RESUME_WIDTH + 40, "height": 1000})
     page.goto((ROOT / "index.html").as_uri(), wait_until="networkidle")
     page.emulate_media(media="screen")
     page.add_style_tag(content=RESUME_PDF_CSS)

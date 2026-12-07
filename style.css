@@ -205,14 +205,14 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 .resume > hr.section-sep { margin: 40px 0 0; }
 .resume > hr.section-sep + h1 { margin-top: 28px; }
 .resume .dot { color: var(--orange); }
-.resume .strengths { gap: 28px; }
+.resume .strengths { gap: 16px; }
 .resume .strengths .column { flex: 1; }
 .resume .strengths h3 { margin-top: 0; }
 .resume .tags code { font-weight: 600; }
 .resume .tags { line-height: 1.9; }
 .resume .badge { background: var(--orange-bg); border-radius: 3px; padding: 1px 4px; }
 .resume b.mark { background: var(--orange-bg); border-radius: 3px; padding: 0 2px; }
-.resume .project { gap: 36px; margin-top: 16px; }
+.resume .project { gap: 16px; margin-top: 16px; }
 .resume .project h2 { margin-top: 0; }
 .resume .project .main h2 + .tags { margin-top: 6px; }
 .resume .project .main ul + h2 { margin-top: 36px; }
@@ -221,7 +221,7 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 .resume .side .stat { margin: 14px 0 0; }
 .resume .side .stat h3 { font-size: 18.5px; margin-top: 0; }
 .resume .side .stat .callout-icon { margin-top: 2px; }
-.resume .row { margin: 12px 0 0; }
+.resume .row { margin: 12px 0 0; gap: 16px; }
 .resume .row + h1 { margin-top: 32px; }
 
 @media print {
@@ -236,16 +236,6 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 }
 .resume .team-info { margin-top: 6px; }
 .resume .team-info li + li { margin-top: 4px; }
-
-/* 이력서만 가로를 넓게: 노션 전체 너비와 비슷한 줄바꿈 */
-.wide-page { --page: 1560px; }
-
-/* 이력서는 기준 폭이 넓어(1875 vs 1490) 페이지 전체가 더 작게 맞춰지므로,
-   위쪽 탭만 다른 페이지와 같은 크기·위치로 보이도록 되돌린다. */
-@media (min-width: 900px) {
-  .wide-page .doc-nav { zoom: 1.2584; }
-  .wide-page .doc-nav-inner { max-width: 1240px; }
-}
 
 /* 인쇄·PDF에서는 화면 맞춤 확대를 쓰지 않는다 */
 @media print { html { zoom: 1 !important; } }
