@@ -239,3 +239,16 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 
 /* 인쇄·PDF에서는 화면 맞춤 확대를 쓰지 않는다 */
 @media print { html { zoom: 1 !important; } }
+
+/* 세로 A4 인쇄: 왼쪽 칸이 너무 좁아 줄이 끊기지 않도록 */
+@media print {
+  .resume .project .side { width: 27% !important; }
+  .resume .project .main { width: 73% !important; }
+  .resume .row .column:first-child { width: 27% !important; }
+  .resume .row .column + .column { width: 73% !important; }
+  .resume .side { font-size: 12.5px; }
+  .resume .side h2 { font-size: 18px; }
+  .resume .side .stat h3 { font-size: 12.5px; }
+  .resume .team-info { padding-left: 1.3em; }
+  .resume .main h2, .resume .main .tags, .resume .main h2 + .tags + p { break-after: avoid; }
+}
