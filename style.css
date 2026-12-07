@@ -229,9 +229,18 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 /* 인쇄·PDF에서는 화면 맞춤 확대를 쓰지 않는다 */
 @media print { html { zoom: 1 !important; } }
 
-/* 세로 A4 인쇄: 웹(본문 폭 1192px, 글자 18.5px)과 같은 배치를 그대로 축소해 A4 폭(178mm)에 맞춘다 */
+/* 세로 A4 인쇄: 웹(본문 폭 1192px, 글자 18.5px)과 같은 배치를 그대로 축소해 A4 폭에 맞춘다.
+   좌우 여백을 11mm로 줄여 전체를 키우고(줄바꿈은 그대로),
+   여유가 있는 상단·Strengths·하단 이력 칸은 줄바꿈이 바뀌지 않는 만큼만 글자를 더 키운다. */
+@page resume { size: A4; margin: 10mm 11mm; }
 @media print {
-  .resume { width: 1192px; zoom: 0.5644; font-size: 18.5px; }
+  .resume { page: resume; width: 1192px; zoom: 0.5961; font-size: 18.5px; }
+  .resume h1 { font-size: 36px; } .resume h2 { font-size: 29px; } .resume h3 { font-size: 23px; }
+  .resume .resume-title { font-size: 44px; }
+  .resume .links { font-size: 22px; }
+  .resume .strengths { font-size: 20.5px; }
+  .resume .strengths h3 { font-size: 25px; }
+  .resume .row { font-size: 22px; }
   .resume .project.columns { break-inside: auto; }
   .resume .main h2, .resume .main .tags, .resume .main h2 + .tags + p { break-after: avoid; }
 }
