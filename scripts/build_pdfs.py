@@ -18,8 +18,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# 이력서: 웹 화면 폭(style.css의 .wide-page --page와 같은 값)
-RESUME_VIEWPORT = 1560
+# 이력서 PDF는 어느 환경에서 빌드해도 같도록 Noto Sans CJK KR로 고정한다.
+# Noto는 맥 기본 한글 폰트보다 글자 폭이 넓어서, 1640px에서 렌더링해야
+# 웹(1560px, 맥 기본 폰트)과 줄바꿈이 같아진다.
+RESUME_VIEWPORT = 1640
 LANDSCAPE_MM = (297, 210)
 MARGIN_MM = 12
 PX_PER_MM = 96 / 25.4
@@ -29,6 +31,8 @@ RESUME_PDF_CSS = f"""
 @page {{ size: A4 landscape; margin: {MARGIN_MM}mm; }}
 .doc-nav, .pdf-notice {{ display: none !important; }}
 .page {{ padding: 0 !important; }}
+.wide-page {{ --page: {RESUME_VIEWPORT}px; }}
+body {{ font-family: "Noto Sans CJK KR", sans-serif; }}
 body {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 /* 쪽 나눔: 큰 블록은 나뉘어도 되고, 한 줄·한 카드는 잘리지 않게 */
 .callout, li, .strengths, .row, h1, h2, h3 {{ break-inside: avoid; }}
