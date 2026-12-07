@@ -236,3 +236,6 @@ figcaption { color: var(--gray); font-size: 15.5px; padding: 6px 2px 0; }
 }
 .resume .team-info { margin-top: 6px; }
 .resume .team-info li + li { margin-top: 4px; }
+
+/* 이력서만 가로를 넓게: 노션 전체 너비와 비슷한 줄바꿈 */
+.wide-page { --page: 1560px; }
