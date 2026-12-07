@@ -29,6 +29,7 @@ PX_PER_MM = 96 / 25.4
 # 화면 스타일 그대로 PDF로 옮길 때 덧붙이는 규칙
 RESUME_PDF_CSS = f"""
 @page {{ size: A4 landscape; margin: {MARGIN_MM}mm; }}
+html {{ zoom: 1 !important; }}
 .doc-nav, .pdf-notice {{ display: none !important; }}
 .page {{ padding: 0 !important; }}
 .wide-page {{ --page: {RESUME_VIEWPORT}px; }}
