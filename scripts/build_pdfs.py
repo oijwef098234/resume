@@ -20,6 +20,10 @@ TARGETS = {
     "index.html": "resume.pdf",
     "cover-letter.html": "cover-letter.pdf",
 }
+# 이력서는 웹과 같은 줄바꿈이 나오도록 맥(Apple SD Gothic Neo)에서 만들어 커밋한다.
+# CI(리눅스, Noto 폰트)에서는 글자 폭이 달라 줄바꿈이 바뀌므로 SKIP_RESUME=1로 건너뛴다.
+if os.environ.get("SKIP_RESUME") == "1":
+    TARGETS.pop("index.html")
 
 
 def main() -> None:

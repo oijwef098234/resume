@@ -33,7 +33,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Build resume / cover letter PDFs
-        run: python scripts/build_pdfs.py
+        run: SKIP_RESUME=1 python scripts/build_pdfs.py
 
       - uses: actions/configure-pages@v5
 
