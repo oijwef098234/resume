@@ -30,7 +30,9 @@
     var el = event.target.closest('a, button');
     if (!el || el.closest('.pdf-notice')) return;
     if (!window.goatcounter || !window.goatcounter.count) return;
-    var page = location.pathname.split('/').pop() || 'index.html';
+    // 지원처별 폴더(resume-bct/, resume-i/, resume-rts/)가 구분되도록 /resume/ 뒤의 경로를 그대로 쓴다.
+    var page = location.pathname.replace(/^\/resume\//, '').replace(/^\//, '');
+    if (!page || page.slice(-1) === '/') page += 'index.html';
     window.goatcounter.count({
       path: 'click/' + page + '/' + label(el),
       title: label(el),
